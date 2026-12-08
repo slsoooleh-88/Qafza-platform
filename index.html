@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة قَفزة (Qafza) — مبادرة موسى السعيدين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --primary: #0f6b53;
+      --primary-dark: #094737;
+      --primary-light: #e7f5f0;
+      --accent: #d9822b;
+      --accent-light: #fff4e5;
+      --bg: #f5f8f7;
+      --card: #ffffff;
+      --text: #16231e;
+      --muted: #5a6b64;
+      --border: #dce7e2;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 107, 83, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      background: transparent;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .subject-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .btn-accent {
+      background: var(--accent-light);
+      color: #964f09;
+      border-color: #f3d2ad;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    form label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    form textarea { min-height: 120px; resize: vertical; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 18, 0.6);
+      z-index: 1000;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: #f1f5f3;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-body {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text);
+    }
+
+    .qr-box {
+      text-align: center;
+      padding: 16px;
+      background: var(--bg);
+      border-radius: 14px;
+      border: 1px dashed var(--primary);
+      margin: 14px 0;
+    }
+
+    .qr-box img {
+      max-width: 220px;
+      height: auto;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14221d;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 2000;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .hero, .tabs, .btn-row, .toast, .modal-backdrop:not(.printing-modal) { display: none !important; }
+      .modal-backdrop.printing-modal {
+        position: static;
+        display: block;
+        background: none;
+        padding: 0;
+      }
+      .modal {
+        box-shadow: none;
+        max-width: 100%;
+        max-height: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="badge">منصة قَفزة (Qafza) — مبادرة موسى السعيدين</span>
+        <span class="badge">الصف العاشر (أ) • بإشراف: المعلم عاكف طبيشات • برنامج مقدام</span>
+      </div>
+      <h1>منصة قَفزة للملخصات الدراسية والتطوع الطلابي</h1>
+      <p>مبادرة طلابية لتبسيط المفاهيم الدراسية، مشاركة الملخصات الموثوقة، وتوثيق ساعات العمل التطوعي لطلبة الصف العاشر (أ) في الأردن ضمن برنامج مقدام.</p>
+    </section>
+
+    <nav class="tabs" aria-label="أقسام المنصة">
+      <button class="tab-btn active" data-tab="home">الرئيسية</button>
+      <button class="tab-btn" data-tab="library">المكتبة</button>
+      <button class="tab-btn" data-tab="add">إضافة ملخص</button>
+      <button class="tab-btn" data-tab="volunteer">لوحة التطوع</button>
+      <button class="tab-btn" data-tab="share">مشاركة و QR</button>
+    </nav>
+
+    <!-- الرئيسية -->
+    <section id="home" class="tab-panel active">
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-num" id="statSummariesCount">4</div>
+          <div class="stat-label">ملخصات دراسية جاهزة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">260</div>
+          <div class="stat-label">نقطة تطوع مجتمعي</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">10th (A)</div>
+          <div class="stat-label">الصف العاشر (أ) — مقدام</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <span class="subject-tag">أبرز الملخصات</span>
+        <h3>ابدأ المراجعة السريعة الآن</h3>
+        <p>اختر أي ملخص لقراءته مباشرة، أو فتح نسخة الطباعة / حفظ PDF، أو تنزيل الملف المرفق.</p>
+      </div>
+
+      <div class="grid" id="homeCardsGrid"></div>
+    </section>
+
+    <!-- المكتبة -->
+    <section id="library" class="tab-panel">
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>المكتبة الدراسية الكاملة</h3>
+        <p>جميع الملخصات المعتمدة لطلبة الصف العاشر (أ) بإشراف المعلم عاكف طبيشات.</p>
+      </div>
+      <div class="grid" id="libraryCardsGrid"></div>
+    </section>
+
+    <!-- إضافة ملخص -->
+    <section id="add" class="tab-panel">
+      <div class="card">
+        <h3>إضافة ملخص دراسي جديد</h3>
+        <p>أضف ملخصاً جديداً ليظهر مباشرة في المكتبة ويصبح متاحاً للقراءة والطباعة والحفظ.</p>
+        <form id="addSummaryForm">
+          <label for="sumTitle">عنوان الملخص</label>
+          <input type="text" id="sumTitle" required placeholder="مثال: قوانين نيوتن للحركة" />
+
+          <label for="sumSubject">المبحث الدراسي</label>
+          <select id="sumSubject">
+            <option value="الرياضيات">الرياضيات</option>
+            <option value="الفيزياء">الفيزياء</option>
+            <option value="الكيمياء">الكيمياء</option>
+            <option value="الأحياء">الأحياء</option>
+            <option value="اللغة العربية">اللغة العربية</option>
+            <option value="التربية الوطنية">التربية الوطنية</option>
+          </select>
+
+          <label for="sumAuthor">إعداد الطالب</label>
+          <input type="text" id="sumAuthor" value="موسى السعيدين — الصف العاشر (أ)" required />
+
+          <label for="sumBody">محتوى الملخص (يدعم رموز الرياضيات $...$)</label>
+          <textarea id="sumBody" required placeholder="اكتب نقاط الملخص بوضوح..."></textarea>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">نشر الملخص في المكتبة</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- لوحة التطوع -->
+    <section id="volunteer" class="tab-panel">
+      <div class="card">
+        <span class="subject-tag">برنامج مقدام • العمل التطوعي</span>
+        <h3>لوحة التطوع الطلابي — 260 نقطة</h3>
+        <p>إعداد وتنظيم ملخصات دراسية مفتوحة للطلبة، ومساعدة الزملاء في فهم المفاهيم الأساسية، ونشر ثقافة التعلم التعاوني في الصف العاشر (أ) بإشراف المعلم عاكف طبيشات.</p>
+      </div>
+    </section>
+
+    <!-- مشاركة و QR -->
+    <section id="share" class="tab-panel">
+      <div class="card">
+        <h3>مشاركة منصة قَفزة وتوليد رمز QR</h3>
+        <p>انسخ رابط المنصة أو ولّد رمز QR ليتمكن زملاؤك من فتح المنصة بسهولة على هواتفهم.</p>
+
+        <label for="shareUrlInput">رابط المنصة</label>
+        <input type="text" id="shareUrlInput" />
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="generateQrBtn">تحديث رمز QR</button>
+          <button type="button" class="btn btn-outline" id="copyLinkBtn">نسخ الرابط</button>
+        </div>
+
+        <div class="qr-box">
+          <img id="qrImage" alt="رمز QR لمنصة قَفزة" />
+          <p id="qrCaption" class="meta" style="margin-top: 8px; margin-bottom: 0;"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- نافذة قراءة / طباعة الملخص -->
+  <div class="modal-backdrop" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="subject-tag" id="modalSubject"></span>
+          <h3 id="modalTitle"></h3>
+          <div class="meta" id="modalMeta"></div>
+        </div>
+        <button type="button" class="close-btn" id="closeModalBtn">إغلاق</button>
+      </div>
+      <div class="summary-body" id="modalBody"></div>
+      <div class="btn-row" id="modalActions" style="margin-top: 20px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const initialSummaries = [
+      {
+        id: 'quadratics',
+        subject: 'الرياضيات',
+        title: 'الاقترانات التربيعية ورسم منحناها',
+        author: 'موسى السعيدين — الصف العاشر (أ)',
+        supervisor: 'المعلم عاكف طبيشات',
+        pdfUrl: '',
+        summary: 'الصورة القياسية للاقتران التربيعي هي $f(x) = ax^2 + bx + c$ حيث $a \\neq 0$. إحداثي رأس المنحنى هو $x = -\\frac{b}{2a}$، ومحور التماثل هو المستقيم $x = -\\frac{b}{2a}$. إذا كان $a > 0$ يفتح المنحنى للأعلى وله قيمة ص
