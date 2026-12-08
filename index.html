@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة قَفزة (Qafza) — مبادرة موسى السعيدين</title>
+  <title>منصة قفزة — مبادرة موسى السعيدين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
   <style>
     :root {
       --primary: #0f6b53;
-      --primary-dark: #094737;
+      --primary-dark: #072f26;
       --primary-light: #e7f5f0;
       --accent: #d9822b;
       --accent-light: #fff4e5;
@@ -48,42 +48,49 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background: linear-gradient(145deg, #072f26, #0f6b53 60%, #158064);
       color: #fff;
-      border-radius: 22px;
-      padding: 26px 24px;
-      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 14px 32px rgba(7, 47, 38, 0.22);
       margin-bottom: 18px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .hero-top {
+    .logo-mark {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      border-radius: 22px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-    }
-
-    .hero h1 {
-      font-size: 1.85rem;
+    .hero-title {
+      font-size: 2.35rem;
       font-weight: 800;
+      line-height: 1.25;
       margin-bottom: 8px;
+      letter-spacing: -0.5px;
     }
 
-    .hero p {
-      color: rgba(255, 255, 255, 0.93);
+    .hero-line {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    .hero-sup {
       font-size: 0.98rem;
+      font-weight: 600;
+      color: #ffd59e;
+      margin-top: 4px;
     }
 
     .tabs {
@@ -390,12 +397,17 @@
 <body>
   <div class="container">
     <section class="hero">
-      <div class="hero-top">
-        <span class="badge">منصة قَفزة (Qafza) — مبادرة موسى السعيدين</span>
-        <span class="badge">الصف العاشر (أ) • بإشراف: المعلم عاكف طبيشات • برنامج مقدام</span>
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 33L22 15L33 33" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 15L37 11L32 25" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="14" cy="36" r="3" fill="#34d399"/>
+        </svg>
       </div>
-      <h1>منصة قَفزة للملخصات الدراسية والتطوع الطلابي</h1>
-      <p>مبادرة طلابية لطلبة الصف العاشر (أ) في الأردن ضمن برنامج مقدام لتبسيط الملخصات الدراسية، دعم المراجعة السريعة، وتوثيق المبادرات التطوعية.</p>
+      <h1 class="hero-title">منصة قفزة</h1>
+      <div class="hero-line">مبادرة موسى السعيدين</div>
+      <div class="hero-line">من العاشر (أ)</div>
+      <div class="hero-sup">بإشراف: المعلم عاكف طبيشات</div>
     </section>
 
     <nav class="tabs" aria-label="أقسام المنصة">
@@ -419,7 +431,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-num">10th (A)</div>
-          <div class="stat-label">الصف العاشر (أ) — مقدام</div>
+          <div class="stat-label">الصف العاشر (أ)</div>
         </div>
       </div>
 
@@ -461,7 +473,7 @@
           </select>
 
           <label for="sumAuthor">إعداد الطالب</label>
-          <input type="text" id="sumAuthor" value="موسى السعيدين — الصف العاشر (أ)" required />
+          <input type="text" id="sumAuthor" value="موسى السعيدين — من العاشر (أ)" required />
 
           <label for="sumBody">محتوى الملخص (يدعم رموز الرياضيات $...$)</label>
           <textarea id="sumBody" required placeholder="اكتب نقاط الملخص بوضوح..."></textarea>
@@ -476,9 +488,9 @@
     <!-- لوحة التطوع -->
     <section id="volunteer" class="tab-panel">
       <div class="card" style="margin-bottom: 16px;">
-        <span class="subject-tag">برنامج مقدام • العمل التطوعي</span>
+        <span class="subject-tag">العمل التطوعي</span>
         <h3>لوحة التطوع الطلابي — <span id="volunteerHeadingPoints">260</span> نقطة</h3>
-        <p>توثيق الجهود التطوعية لطلبة الصف العاشر (أ) بإشراف المعلم عاكف طبيشات ضمن مبادرة منصة قَفزة.</p>
+        <p>توثيق الجهود التطوعية لطلبة الصف العاشر (أ) بإشراف المعلم عاكف طبيشات ضمن مبادرة منصة قفزة.</p>
 
         <div class="vol-list" id="volunteerList"></div>
       </div>
@@ -502,7 +514,7 @@
     <!-- مشاركة و QR -->
     <section id="share" class="tab-panel">
       <div class="card">
-        <h3>مشاركة منصة قَفزة وتوليد رمز QR</h3>
+        <h3>مشاركة منصة قفزة وتوليد رمز QR</h3>
         <p>انسخ رابط المنصة المباشر أو اعرض رمز QR لمشاركته بسهولة مع زملائك.</p>
 
         <label for="shareUrlInput">رابط المنصة</label>
@@ -514,7 +526,7 @@
         </div>
 
         <div class="qr-box">
-          <img id="qrImage" alt="رمز QR لمنصة قَفزة" />
+          <img id="qrImage" alt="رمز QR لمنصة قفزة" />
           <p id="qrCaption" class="meta" style="margin-top: 8px; margin-bottom: 0;"></p>
         </div>
       </div>
@@ -545,7 +557,7 @@
         id: 'quadratics',
         subject: 'الرياضيات',
         title: 'الاقترانات التربيعية ورسم منحناها',
-        author: 'موسى السعيدين — الصف العاشر (أ)',
+        author: 'موسى السعيدين — من العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
         summary: 'الصورة القياسية للاقتران التربيعي هي $f(x) = ax^2 + bx + c$ حيث $a \\neq 0$. إحداثي رأس المنحنى هو $x = -\\frac{b}{2a}$، ومحور التماثل هو المستقيم $x = -\\frac{b}{2a}$. إذا كان $a > 0$ يفتح المنحنى للأعلى وله قيمة صغرى، وإذا كان $a < 0$ يفتح للأسفل وله قيمة عظمى.'
       },
@@ -553,7 +565,7 @@
         id: 'physics-motion',
         subject: 'الفيزياء',
         title: 'الحركة في بعد واحد والحركة في بعدين',
-        author: 'موسى السعيدين — الصف العاشر (أ)',
+        author: 'موسى السعيدين — من العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
         summary: 'تُوصَف الحركة في بعد واحد بالإزاحة $\\Delta x$ والسرعة المتجهة والتسارع، ومن معادلات الحركة بتسارع ثابت: $v_f = v_i + at$ و $\\Delta x = v_i t + \\frac{1}{2}at^2$ و $v_f^2 = v_i^2 + 2a\\Delta x$. وفي الحركة في بعدين تُحلَّل المتجهات إلى مركبتين أفقية ($x$) ورأسية ($y$) كما في المقذوفات.'
       },
@@ -561,7 +573,7 @@
         id: 'chemistry-bonding',
         subject: 'الكيمياء',
         title: 'الروابط الكيميائية والتوزيع الإلكتروني',
-        author: 'موسى السعيدين — الصف العاشر (أ)',
+        author: 'موسى السعيدين — من العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
         summary: 'تميل الذرات إلى الوصول لحالة الاستقرار بتكوين روابط أيونية عبر انتقال الإلكترونات بين الفلزات واللافلزات، أو روابط تساهمية عبر مشاركة أزواج من الإلكترونات، مع مراعاة قاعدة الثمانية والتوزيع الإلكتروني في الأغلفة.'
       },
@@ -569,14 +581,14 @@
         id: 'arabic-grammar',
         subject: 'اللغة العربية',
         title: 'المبتدأ والخبر والأساليب النحوية المقررة',
-        author: 'موسى السعيدين — الصف العاشر (أ)',
+        author: 'موسى السعيدين — من العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
         summary: 'الجملة الاسمية تتكون من ركنين أساسيين هما المبتدأ والخبر وكلاهما مرفوع، ويأتي الخبر مفرداً أو جملة (اسمية أو فعلية) أو شبه جملة (جار ومجرور أو ظرف)، مع الانتباه للعلامات الإعرابية الأصلية والفرعية.'
       }
     ];
 
     const initialVolunteerTasks = [
-      { title: 'إعداد وتنظيم ملخصات المواد الدراسية للصف العاشر (أ)', points: 100 },
+      { title: 'إعداد وتنظيم ملخصات المواد الدراسية لطلاب العاشر (أ)', points: 100 },
       { title: 'مساعدة الزملاء في فهم مسائل الفيزياء والرياضيات قبل الامتحانات', points: 90 },
       { title: 'توفير ملفات مراجعة ومشاركة رابط المنصة مع طلبة الصف', points: 70 }
     ];
@@ -636,7 +648,7 @@
         <div class="vol-item">
           <div>
             <strong>${task.title}</strong>
-            <div class="meta" style="margin: 2px 0 0;">الصف العاشر (أ) • برنامج مقدام</div>
+            <div class="meta" style="margin: 2px 0 0;">الصف العاشر (أ)</div>
           </div>
           <span class="vol-pts">+${task.points} نقطة</span>
         </div>
@@ -709,17 +721,17 @@
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, width, height);
 
-        ctx.fillStyle = '#094737';
-        ctx.fillRect(0, 0, width, 190);
+        ctx.fillStyle = '#072f26';
+        ctx.fillRect(0, 0, width, 195);
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 42px Cairo, sans-serif';
+        ctx.font = 'bold 44px Cairo, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText('منصة قَفزة (Qafza) — مبادرة موسى السعيدين', width - 70, 75);
+        ctx.fillText('منصة قفزة', width - 70, 72);
 
         ctx.font = '600 26px Cairo, sans-serif';
         ctx.fillStyle = '#d7efe6';
-        ctx.fillText('الصف العاشر (أ) • بإشراف: المعلم عاكف طبيشات • برنامج مقدام', width - 70, 135);
+        ctx.fillText('مبادرة موسى السعيدين • من العاشر (أ) • بإشراف: المعلم عاكف طبيشات', width - 70, 136);
 
         ctx.fillStyle = '#0f6b53';
         ctx.font = 'bold 30px Cairo, sans-serif';
@@ -805,7 +817,7 @@
       e.preventDefault();
       const title = document.getElementById('sumTitle').value.trim();
       const subject = document.getElementById('sumSubject').value;
-      const author = document.getElementById('sumAuthor').value.trim() || 'موسى السعيدين — الصف العاشر (أ)';
+      const author = document.getElementById('sumAuthor').value.trim() || 'موسى السعيدين — من العاشر (أ)';
       const body = document.getElementById('sumBody').value.trim();
       if (!title || !body) return;
 
@@ -820,7 +832,7 @@
 
       renderAllSummaries();
       e.target.reset();
-      document.getElementById('sumAuthor').value = 'موسى السعيدين — الصف العاشر (أ)';
+      document.getElementById('sumAuthor').value = 'موسى السعيدين — من العاشر (أ)';
       showToast('تمت إضافة الملخص إلى المكتبة بنجاح');
       document.querySelector('.tab-btn[data-tab="library"]').click();
     });
