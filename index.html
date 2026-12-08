@@ -14,6 +14,7 @@
     };
   </script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
     :root {
       --primary: #0f6b53;
@@ -425,7 +426,7 @@
       <div class="card" style="margin-bottom: 18px;">
         <span class="subject-tag">أبرز الملخصات</span>
         <h3>ابدأ المراجعة السريعة الآن</h3>
-        <p>اختر أي ملخص لقراءته في نافذة القراءة، أو حفظه وطباعته بصيغة PDF، أو فتح ملف الفيزياء المرفق.</p>
+        <p>اختر أي ملخص لقراءته في نافذة القراءة، أو تحميله مباشرة بصيغة PDF لأي مادة، أو طباعته.</p>
       </div>
 
       <div class="grid" id="homeCardsGrid"></div>
@@ -444,7 +445,7 @@
     <section id="add" class="tab-panel">
       <div class="card">
         <h3>إضافة ملخص دراسي جديد</h3>
-        <p>أضف ملخصاً جديداً ليظهر فوراً في المكتبة ويتاح للقراءة والطباعة والحفظ.</p>
+        <p>أضف ملخصاً جديداً ليظهر فوراً في المكتبة ويتاح للقراءة والتحميل الفوري بصيغة PDF والطباعة.</p>
         <form id="addSummaryForm">
           <label for="sumTitle">عنوان الملخص</label>
           <input type="text" id="sumTitle" required placeholder="مثال: قوانين نيوتن للحركة" />
@@ -546,7 +547,6 @@
         title: 'الاقترانات التربيعية ورسم منحناها',
         author: 'موسى السعيدين — الصف العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
-        pdfUrl: '',
         summary: 'الصورة القياسية للاقتران التربيعي هي $f(x) = ax^2 + bx + c$ حيث $a \\neq 0$. إحداثي رأس المنحنى هو $x = -\\frac{b}{2a}$، ومحور التماثل هو المستقيم $x = -\\frac{b}{2a}$. إذا كان $a > 0$ يفتح المنحنى للأعلى وله قيمة صغرى، وإذا كان $a < 0$ يفتح للأسفل وله قيمة عظمى.'
       },
       {
@@ -555,7 +555,6 @@
         title: 'الحركة في بعد واحد والحركة في بعدين',
         author: 'موسى السعيدين — الصف العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
-        pdfUrl: 'motion_in_one_dimension.pdf',
         summary: 'تُوصَف الحركة في بعد واحد بالإزاحة $\\Delta x$ والسرعة المتجهة والتسارع، ومن معادلات الحركة بتسارع ثابت: $v_f = v_i + at$ و $\\Delta x = v_i t + \\frac{1}{2}at^2$ و $v_f^2 = v_i^2 + 2a\\Delta x$. وفي الحركة في بعدين تُحلَّل المتجهات إلى مركبتين أفقية ($x$) ورأسية ($y$) كما في المقذوفات.'
       },
       {
@@ -564,7 +563,6 @@
         title: 'الروابط الكيميائية والتوزيع الإلكتروني',
         author: 'موسى السعيدين — الصف العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
-        pdfUrl: '',
         summary: 'تميل الذرات إلى الوصول لحالة الاستقرار بتكوين روابط أيونية عبر انتقال الإلكترونات بين الفلزات واللافلزات، أو روابط تساهمية عبر مشاركة أزواج من الإلكترونات، مع مراعاة قاعدة الثمانية والتوزيع الإلكتروني في الأغلفة.'
       },
       {
@@ -573,7 +571,6 @@
         title: 'المبتدأ والخبر والأساليب النحوية المقررة',
         author: 'موسى السعيدين — الصف العاشر (أ)',
         supervisor: 'المعلم عاكف طبيشات',
-        pdfUrl: '',
         summary: 'الجملة الاسمية تتكون من ركنين أساسيين هما المبتدأ والخبر وكلاهما مرفوع، ويأتي الخبر مفرداً أو جملة (اسمية أو فعلية) أو شبه جملة (جار ومجرور أو ظرف)، مع الانتباه للعلامات الإعرابية الأصلية والفرعية.'
       }
     ];
@@ -605,10 +602,6 @@
     }
 
     function renderCard(item) {
-      const pdfBtn = item.pdfUrl
-        ? `<a class="btn btn-accent" href="${item.pdfUrl}" target="_blank" rel="noopener">تحميل PDF</a>`
-        : `<button type="button" class="btn btn-accent" onclick="handleSavePdf('${item.id}')">حفظ PDF</button>`;
-
       return `
         <article class="card">
           <span class="subject-tag">${item.subject}</span>
@@ -617,7 +610,7 @@
           <p>${item.summary}</p>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" onclick="openSummaryModal('${item.id}')">قراءة الملخص</button>
-            ${pdfBtn}
+            <button type="button" class="btn btn-accent" onclick="handleSavePdf('${item.id}')">تحميل PDF</button>
             <button type="button" class="btn btn-outline" onclick="handlePrintSummary('${item.id}')">طباعة</button>
           </div>
         </article>
@@ -660,12 +653,8 @@
       document.getElementById('modalMeta').textContent = `إعداد: ${item.author} • إشراف: ${item.supervisor}`;
       document.getElementById('modalBody').innerHTML = `<p>${item.summary}</p>`;
 
-      const pdfAction = item.pdfUrl
-        ? `<a class="btn btn-accent" href="${item.pdfUrl}" target="_blank" rel="noopener">فتح / تحميل ملف PDF</a>`
-        : `<button type="button" class="btn btn-accent" onclick="handleSavePdf('${item.id}')">حفظ PDF</button>`;
-
       document.getElementById('modalActions').innerHTML = `
-        ${pdfAction}
+        <button type="button" class="btn btn-accent" onclick="handleSavePdf('${item.id}')">تحميل PDF</button>
         <button type="button" class="btn btn-primary" onclick="handlePrintSummary('${item.id}')">طباعة</button>
       `;
 
@@ -696,17 +685,106 @@
     function handleSavePdf(id) {
       const item = summaries.find(s => s.id === id);
       if (!item) return;
-      if (item.pdfUrl) {
-        window.open(item.pdfUrl, '_blank', 'noopener');
-        return;
+
+      try {
+        const { jsPDF } = window.jspdf || {};
+        if (!jsPDF) {
+          openSummaryModal(id);
+          const modalBackdrop = document.getElementById('summaryModal');
+          modalBackdrop.classList.add('printing-modal');
+          setTimeout(() => {
+            window.print();
+            showToast('اختر (حفظ بتنسيق PDF / Save as PDF) من نافذة الطباعة');
+          }, 150);
+          return;
+        }
+
+        const renderCanvas = document.createElement('canvas');
+        const width = 1240;
+        const height = 1754;
+        renderCanvas.width = width;
+        renderCanvas.height = height;
+        const ctx = renderCanvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.fillStyle = '#094737';
+        ctx.fillRect(0, 0, width, 190);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 42px Cairo, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('منصة قَفزة (Qafza) — مبادرة موسى السعيدين', width - 70, 75);
+
+        ctx.font = '600 26px Cairo, sans-serif';
+        ctx.fillStyle = '#d7efe6';
+        ctx.fillText('الصف العاشر (أ) • بإشراف: المعلم عاكف طبيشات • برنامج مقدام', width - 70, 135);
+
+        ctx.fillStyle = '#0f6b53';
+        ctx.font = 'bold 30px Cairo, sans-serif';
+        ctx.fillText('المبحث: ' + item.subject, width - 70, 265);
+
+        ctx.fillStyle = '#16231e';
+        ctx.font = 'bold 44px Cairo, sans-serif';
+        ctx.fillText(item.title, width - 70, 330);
+
+        ctx.fillStyle = '#5a6b64';
+        ctx.font = '600 25px Cairo, sans-serif';
+        ctx.fillText('إعداد: ' + item.author + ' • إشراف: ' + item.supervisor, width - 70, 385);
+
+        ctx.strokeStyle = '#dce7e2';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(70, 420);
+        ctx.lineTo(width - 70, 420);
+        ctx.stroke();
+
+        ctx.fillStyle = '#16231e';
+        ctx.font = '600 32px Cairo, sans-serif';
+        const cleanText = item.summary
+          .replace(/\\\(|\\\)/g, '')
+          .replace(/\$\$/g, '')
+          .replace(/\$/g, '');
+
+        const words = cleanText.split(' ');
+        let line = '';
+        let y = 490;
+        const maxWidth = width - 140;
+        const lineHeight = 54;
+
+        for (let i = 0; i < words.length; i++) {
+          const testLine = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(testLine).width > maxWidth && line) {
+            ctx.fillText(line, width - 70, y);
+            line = words[i];
+            y += lineHeight;
+          } else {
+            line = testLine;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, width - 70, y);
+        }
+
+        ctx.fillStyle = '#5a6b64';
+        ctx.font = '600 24px Cairo, sans-serif';
+        ctx.fillText('الرابط المباشر: https://slsoooleh-88.github.io/Qafza-platform/', width - 70, height - 70);
+
+        const imgData = renderCanvas.toDataURL('image/jpeg', 0.95);
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'px',
+          format: [width, height]
+        });
+        pdf.addImage(imgData, 'JPEG', 0, 0, width, height);
+
+        const safeFileName = (item.id || 'qafza-summary') + '.pdf';
+        pdf.save(safeFileName);
+        showToast('تم تحميل ملف PDF: ' + safeFileName);
+      } catch (err) {
+        showToast('تعذر إنشاء ملف PDF مباشرة، حاول مرة أخرى');
       }
-      openSummaryModal(id);
-      const modalBackdrop = document.getElementById('summaryModal');
-      modalBackdrop.classList.add('printing-modal');
-      setTimeout(() => {
-        window.print();
-        showToast('اختر (حفظ بتنسيق PDF / Save as PDF) من نافذة الطباعة');
-      }, 150);
     }
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -737,7 +815,6 @@
         title,
         author,
         supervisor: 'المعلم عاكف طبيشات',
-        pdfUrl: '',
         summary: body
       });
 
